@@ -97,6 +97,15 @@ check_pow() {
 check_pow 2 3 8
 check_pow 5 0 1
 
+# Проверяем, что cube() действительно возводит число в куб
+check_cube() {
+  local n="$1"
+  local expected="$2"
+  local result
+  result=$(python3 -c "from math_logic import cube; print(cube($n))")
+
+  if [ "$result" -ne "$expected" ]; then
+    echo "Test Failed! cube($n): expected $expected, got $result"
 # Проверяем, что square() действительно возвращает квадрат числа
 check_sq() {
   local n="$1"
@@ -111,6 +120,15 @@ check_sq() {
 }
 
 # Положительные числа
+check_cube 2 8
+check_cube 3 27
+
+# Отрицательные числа
+check_cube -2 -8
+check_cube -3 -27
+
+# Ноль
+check_cube 0 0
 check_sq 3 9
 check_sq 10 100
 
